@@ -1,0 +1,25 @@
+{
+    "name": "com.ktgame.services.ads.higame",
+    "rootNamespace": "com.ktgame.services.ads.higame",
+    "references": [
+        "GUID:ea2ae37156ab74bd0b7bf06641413d82",
+        "GUID:9143ca71e461785429d9c02898cbb7ef",
+        "GUID:3090f9aa392cfb84f939891ea5e8459e",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:b0663801fa59ad740824780897cddd0f",
+        "GUID:97f3a3e1622e296488025ed1381dd511",
+        "GUID:728205a9dd4f4fc889eef23aa5d8906b",
+        "GUID:33de4609b006def4aadde0ce578aac74"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [
+        "PUBLISHER_HIGAME"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

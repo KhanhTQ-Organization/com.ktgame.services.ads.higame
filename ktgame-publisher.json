@@ -1,0 +1,7 @@
+{
+  "id": "HIGAME",
+  "displayName": "HiGame",
+  "symbol": "PUBLISHER_HIGAME",
+  "extensionType": "com.ktgame.services.ads.higame.HiGameAdPublisherExtension",
+  "revenueResource": "HiGameRevenueAdSetting"
+}
