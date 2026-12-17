@@ -64,6 +64,8 @@ namespace com.ktgame.services.ads.higame
             return true;
         }
 
+        public bool AppOpenAllowedAt(bool resume) => Flag(resume ? "hg_open_ad_resume" : "hg_open_ad_splash", true);
+
         public bool PauseBannerRefresh { get; set; }
         public bool PauseMRecRefresh { get; set; }
         private bool Organic => organicSource == null || organicSource();
