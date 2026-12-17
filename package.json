@@ -1,10 +1,10 @@
 {
   "name": "com.ktgame.services.ads.higame",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "displayName": "com.ktgame.services.ads.higame",
   "description": "HiGame publisher extension for com.ktgame.ads.core",
   "unity": "2022.3",
   "dependencies": {
-    "com.ktgame.ads.core": "1.1.0"
+    "com.ktgame.ads.core": "2.0.0"
   }
 }
