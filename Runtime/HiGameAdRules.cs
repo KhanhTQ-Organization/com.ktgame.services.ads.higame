@@ -1,6 +1,5 @@
 using System;
 using Newtonsoft.Json.Linq;
-using com.ktgame.services.appsflyer;
 
 namespace com.ktgame.services.ads.higame
 {
@@ -9,7 +8,13 @@ namespace com.ktgame.services.ads.higame
     public sealed class HiGameAdRules : IPublisherAdRules
     {
         private readonly Func<string, string> read;
-        internal HiGameAdRules(Func<string, string> read) => this.read = read;
+        private readonly Func<bool> organicSource;
+
+        internal HiGameAdRules(Func<string, string> read, Func<bool> organicSource = null)
+        {
+            this.read = read;
+            this.organicSource = organicSource;
+        }
 
         public bool InterstitialEnabled => Flag("inter_ad_on_off", true);
         public bool AppOpenEnabled => Flag("open_ad_on_off", false);
@@ -61,7 +66,7 @@ namespace com.ktgame.services.ads.higame
 
         public bool PauseBannerRefresh { get; set; }
         public bool PauseMRecRefresh { get; set; }
-        private static bool Organic => !VariableDefineService.HasConversionData || VariableDefineService.IsOrganicUser;
+        private bool Organic => organicSource == null || organicSource();
 
         private string GroupValue(string key, string fallback)
         {

@@ -1,12 +1,11 @@
-using com.ktgame.core;
 using com.ktgame.ads.core;
-using com.ktgame.services.remote_config;
 using com.ktgame.services.ads.publisher;
+
+[assembly: com.ktgame.services.ads.AdPublisher(typeof(com.ktgame.services.ads.higame.HiGameAdPublisherExtension))]
 
 namespace com.ktgame.services.ads.higame
 {
 	[UnityEngine.Scripting.Preserve]
-	[Service(typeof(IAdPublisherExtension))]
 	public sealed class HiGameAdPublisherExtension : PublisherAdExtensionBase, IPublisherAdRulesProvider
 	{
 		public const string InterKey = "inter_ad_capping_time";
@@ -22,15 +21,18 @@ namespace com.ktgame.services.ads.higame
 		public HiGameAdRules Rules => rules;
 		IPublisherAdRules IPublisherAdRulesProvider.Rules => rules;
 
-		public override void OnAdServiceInitializing(IArchitecture architecture, IAdService service)
+		public override void OnInitializing(AdsContext context)
 		{
-			base.OnAdServiceInitializing(architecture, service);
-			IRemoteConfigService remote = null;
-			rules = new HiGameAdRules(key => (remote ??= architecture?.GetService<IRemoteConfigService>())?.GetValue(key)?.String);
-			if (service is UnityEngine.Component component)
-				clock = component.GetComponent<HiGameRefreshClock>() ?? component.gameObject.AddComponent<HiGameRefreshClock>();
+			base.OnInitializing(context);
+			rules = new HiGameAdRules(key => context?.Read(key), () => context == null || context.IsOrganic);
+			var host = context?.Host;
+			if (host != null)
+			{
+				var existing = host.GetComponent<HiGameRefreshClock>();
+				clock = existing != null ? existing : host.gameObject.AddComponent<HiGameRefreshClock>();
+			}
 			else if ((TrackingPolicy?.manualBannerRefresh ?? true) || (TrackingPolicy?.manualMRecRefresh ?? true))
-				UnityEngine.Debug.LogWarning($"[HiGameAds] {service?.GetType().Name ?? "null"} is not a Component; manual Banner/MREC refresh is disabled.");
+				UnityEngine.Debug.LogWarning("[HiGameAds] No host component; manual Banner/MREC refresh is disabled.");
 		}
 
 		public override IBannerAdapter DecorateBanner(IBannerAdapter adapter) =>
